@@ -3,7 +3,9 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [v0.3.0] - 2026-11-29
+Requires the BugFix mod v1.6 or newer (the removed bugfixes are part of it).
+
 ### Added
 - The BugFix mod is declared as required dependency in the config file: the DigglesModManager (since version 1.4)
   activates it together with this mod and applies it first. Older versions of the DigglesModManager ignore it.
