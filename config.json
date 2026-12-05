@@ -1,5 +1,6 @@
 {
     "version" : "0.3.0",
+    "modManagerVersion" : ">=1.4",
     "author" : "Saibantes",
     
     "name" :  {
@@ -16,7 +17,7 @@
     },
 	
 	"dependencies" : [
-		{ "id" : "BugFix" }
+		{ "id" : "BugFix", "version" : ">=1.6" }
 	],
 	
 	"incompatibilities" : [
