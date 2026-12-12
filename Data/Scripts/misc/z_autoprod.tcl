@@ -475,18 +475,17 @@ if {[in_class_def]} {
                     tasklist_add this "set ::walkfail_tasks {}"
                 }
                 tasklist_add this "set_prod_state $place $new_state $prod_slot_class"
-                tasklist_add this "if !\[get_energy $place\] \"tasklist_clear this ; set_prod_state $place 0\""
+                if {$type != "invent"} {
+                    # production may require energy, inventing never does
+                    tasklist_add this "if !\[get_energy $place\] \"tasklist_clear this ; set_prod_state $place 0\""
+                }
                 # prod_autobuild and other prod_* procs must not be in current_worklist!
                 # (doesn't work, because they overwrite current_worklist)
                 # prod_autobuild should not be called directly here!
                 # (doesn't quite work, because methods are called without using global namespace)
                 tasklist_add this "prod_autobuild $items $place"
                 ##nagelfar ignore Found constant * which is also a variable
-                tasklist_add this [list lappend current_worklist [list set_prod_state $place 0]]
-                if {![get_prod_switchmode $place]} {
-                    ##nagelfar ignore Found constant * which is also a variable
-                    tasklist_add this [list lappend current_worklist [list autoprod_reduce_workcount $place $items]]
-                }
+                tasklist_add this [list lappend current_worklist [list set_prod_state $place 0 "" $items]]
                 ##nagelfar ignore Found constant * which is also a variable
                 tasklist_add this [list lappend current_worklist [list call_method $place autoprod_finished]]
                 
@@ -614,19 +613,6 @@ if {[in_class_def]} {
         return 1
     } ;# autoprodx_do_proc
 
-    #==================================================================================================
-
-    proc autoprod_reduce_workcount {place item} {
-        if {[string equal -length 2 $item "Bp"]} {
-            set item [string range $item 2 end]
-        }
-        set num [get_prod_slot_cnt $place $item]
-        if {($num > 0) && ($num < 10)} {
-            set_prod_slot_cnt $place $item [expr {$num-1}]
-        }
-        return true
-    }
-    
     #==================================================================================================
 
     # just like <proc pickup>, but calling <take_item_nofail> instead of <take_item>
