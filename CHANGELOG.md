@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Fixes
+- don't reduce item counter by 2 on finished production
+- don't consume energy when inventing (this is consistent with the unmodded game)
+- the console commands (show_happiness etc.) are added only once (with the BugFix mod they were added three times)
 ### Compatibility
 - Needs DigglesModManager 1.4 or later. The config.json declares it (`modManagerVersion`), DigglesModManager 1.5 or later checks it.
 - The dependency on BugFix requires version 1.6 or later (DigglesModManager 1.5 or later warns about an older version).

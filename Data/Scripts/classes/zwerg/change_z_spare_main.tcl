@@ -119,9 +119,6 @@ $replace
 			set moodloss [expr {$civ_state-$funloss_bthquality}]
 			sparetime_talkissue_entry "bth" $moodloss 0
 			set moodloss [expr {$moodfactor*$moodloss}]
-			fincr tll_fl_bthquality $moodloss
-			fincr sumloss $moodloss
-		}
 $with
 		global tll_fl_funstations
 		set sumloss 0.0
@@ -180,7 +177,4 @@ $with
 			set moodloss [expr {$civ_state-$funloss_bthquality}]
 			sparetime_talkissue_entry "bth" $moodloss 0
 			set moodloss [expr {$moodfactor*$moodloss}]
-			fincr tll_fl_bthquality $moodloss
-			fincr sumloss $moodloss
-		}
 $end
